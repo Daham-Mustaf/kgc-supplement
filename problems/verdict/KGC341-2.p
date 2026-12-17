@@ -1,0 +1,27 @@
+%--------------------------------------------------------------------------
+% File     : KGC341-2.p
+% Domain   : ODRL Policy / Knowledge-Grounded Fragment
+% Problem  : consent status, or(eq ConsentGiven, eq RenewedConsentGiven) against eq RenewedConsentGiven (witness condition negated)
+% Version  : 1.0
+% English  : A controller permits use under given or renewed consent. A processor's policy commits to processing only under renewed consent.
+%
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment of ODRL.
+% Source   : Anonymous artefact
+% Authors  : Anonymous
+% Names    : KGC341-2.p
+%
+% Status   : Unsatisfiable
+% SPC      : FOF_UNS_EPR_SEQ
+%
+% Comments : Query 2 of 2.  Verdict is derived from both queries.
+%--------------------------------------------------------------------------
+include('axioms/KGE000-0.ax').
+include('axioms/DPV-consent.ax').
+
+% --- constants, groundings and resource hooks ----------------------------
+
+
+% --- witness condition negated -------------------------------------------
+fof(w_kgc341, axiom,
+    ~ ( $true )).
+%--------------------------------------------------------------------------

@@ -1,0 +1,27 @@
+# Profile entry for odrl:fileFormat over the EU File type table.
+#
+# The binding assigns the nominal sort. The selected resource publishes
+# no skos:broader, skos:narrower, skos:related, skos:exactMatch or
+# skos:broadMatch between its concepts: both serialisations of the table
+# were parsed, and each carries skos:inScheme and nothing else over its
+# 228 file types. There is no relation for another sort to read.
+#
+# A constraint using isA, isPartOf or hasPart on this operand is
+# therefore not well sorted under this binding, and is rejected before
+# the resource is opened.
+#
+# Bound instead to a registry that published a subtype relation, the same
+# operand could be taxonomic. The sort is a property of the binding, not
+# of the left operand.
+
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix bind: <https://w3id.org/odrl-kb/binding#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex:   <https://w3id.org/odrl-kb/profile/> .
+
+ex:b-fileformat a bind:OperandBinding ;
+    rdfs:label "EU file type table, read as names only"@en ;
+    bind:leftOperand odrl:fileFormat ;
+    bind:sort bind:nom ;
+    bind:resource <https://w3id.org/odrl-kb/eu-file-type> ;
+    bind:grounding bind:sliceMembership .

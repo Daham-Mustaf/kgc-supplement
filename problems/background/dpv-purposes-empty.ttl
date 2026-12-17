@@ -1,0 +1,25 @@
+# Declarations for the DPV purposes slice: empty.
+#
+# This set states nothing; only the resource's statements apply.  The
+# purposes module publishes no disjointness and no distinctness: no
+# owl:disjointWith, no owl:AllDifferent, nothing.  Every verdict over it
+# rests on what DPV published and on the constraints alone.
+#
+# A generated sibling rule would be wrong here, not merely costly.
+# NonCommercialResearch is published under both NonCommercialPurpose and
+# ResearchAndDevelopment, so concepts sharing a parent routinely overlap.
+# Separating them would close gaps the publisher left open.
+#
+# The declared distinctness used by the stability problems lives in
+# its own file, so that the verdicts obtained with and without it can be
+# compared.
+#
+# Source: https://w3id.org/dpv/2.3
+
+@prefix bind:    <https://w3id.org/odrl-kb/binding#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://w3id.org/odrl-kb/dpv-purposes/empty> a bind:Declarations ;
+    dcterms:title "No declared distinctness or disjointness"@en ;
+    bind:appliesTo <https://w3id.org/odrl-kb/dpv-purposes> ;
+    bind:pairCount 0 .

@@ -1,0 +1,74 @@
+%-------------------------------------------------------------------------
+% File     : BCP47000-0.ax
+% Domain   : ODRL policy, knowledge-grounded constraints
+% Axioms   : BCP 47 primary language subtags, resource
+% Version  : 2.1
+% English  : The concepts the language operand is bound to, and
+%            nothing over them.  A registry publishes a set of
+%            subtags and, over this slice, no relation between
+%            them, so this file asserts concept membership and no
+%            order.  That emptiness of the order is the resource:
+%            at the nominal sort there is nothing for isA to
+%            read, and the signature rejects isA on this operand
+%            before the file is opened.
+%
+%            The distinctness rule, which makes the subtags
+%            pairwise distinct, is a declaration and lives in
+%            BCP47001-0.ax.  A problem including this file and
+%            not that one gets Unknown where the declaration
+%            would have given a definite verdict.
+%
+% Source   : IANA Language Subtag Registry
+% Snapshot : File-Date 2026-08-08
+% Checksum : sha256:be21e91b6851f750a7b1a687f11209d46ad5a8471d6b10a1efc8d1dac4c8a926
+% Licence  : IETF Trust, RFC 5646
+%
+% Status   : Satisfiable
+% SPC      : FOF_SAT_RFN
+%
+% Concepts : 15
+% Order statements : 0
+% Macrolanguage fields in the whole snapshot: 453;
+% in this slice: 0, generator-verified.
+%-------------------------------------------------------------------------
+
+% Concept membership.  These facts stand by decision: they
+% document the published tag set and are the universe a
+% complement operator would need if the encodings relativise to
+% one.  Measured unused by the current witness encodings; drop
+% them only by explicit decision after that measurement.
+
+% bg     Bulgarian
+fof(res_bcp47_bg, axiom, kge_concept(bcp_bg)).
+% cs     Czech
+fof(res_bcp47_cs, axiom, kge_concept(bcp_cs)).
+% da     Danish
+fof(res_bcp47_da, axiom, kge_concept(bcp_da)).
+% de     German
+fof(res_bcp47_de, axiom, kge_concept(bcp_de)).
+% el     Modern Greek (1453-)
+fof(res_bcp47_el, axiom, kge_concept(bcp_el)).
+% en     English
+fof(res_bcp47_en, axiom, kge_concept(bcp_en)).
+% es     Spanish / Castilian
+fof(res_bcp47_es, axiom, kge_concept(bcp_es)).
+% fi     Finnish
+fof(res_bcp47_fi, axiom, kge_concept(bcp_fi)).
+% fr     French
+fof(res_bcp47_fr, axiom, kge_concept(bcp_fr)).
+% hu     Hungarian
+fof(res_bcp47_hu, axiom, kge_concept(bcp_hu)).
+% it     Italian
+fof(res_bcp47_it, axiom, kge_concept(bcp_it)).
+% nl     Dutch / Flemish
+fof(res_bcp47_nl, axiom, kge_concept(bcp_nl)).
+% pl     Polish
+fof(res_bcp47_pl, axiom, kge_concept(bcp_pl)).
+% pt     Portuguese
+fof(res_bcp47_pt, axiom, kge_concept(bcp_pt)).
+% sv     Swedish
+fof(res_bcp47_sv, axiom, kge_concept(bcp_sv)).
+
+% No order statements: the registry publishes none over this
+% slice, and the generator aborts if any member carries a
+% Macrolanguage field.

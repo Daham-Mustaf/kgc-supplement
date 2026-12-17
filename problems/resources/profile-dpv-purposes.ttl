@@ -1,0 +1,19 @@
+# Profile entry.  ODRL cannot carry this, so it is agreed out of band.
+#
+# The sort is the declaration: DPV's skos:broader is read as subsumption.
+# Nothing in the resource says so.
+#
+# The operand is dpv-odrl:Purpose, the DPV-ODRL left operand for purposes
+# drawn from DPV. DPV-ODRL places it below odrl:purpose.
+
+@prefix dpv-odrl: <https://w3id.org/dpv/mappings/odrl#> .
+@prefix bind: <https://w3id.org/odrl-kb/binding#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex:   <https://w3id.org/odrl-kb/profile/> .
+
+ex:b-purpose a bind:OperandBinding ;
+    rdfs:label "DPV purposes, read as kinds"@en ;
+    bind:leftOperand dpv-odrl:Purpose ;
+    bind:sort bind:tax ;
+    bind:resource <https://w3id.org/odrl-kb/dpv-purposes> ;
+    bind:grounding bind:sliceMembership .

@@ -1,0 +1,37 @@
+%------------------------------------------------------------------------------
+% File     : KGC075+1 : placeholder, for TPTP use only
+% Domain   : Semantic Web (ODRL policies), proposed
+% Problem  : Distribute in German only against distribute in American English only: some use meets both
+% Version  : Especial.
+% English  : A publisher distributes in German. A licensee's policy commits to
+%            American English (en-US), under the rule that reduces a tag to
+%            its primary subtag. This problem states that some use meets the
+%            two policies.
+
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment
+%            of ODRL.
+% Source   : [Anon26]
+% Names    : KGC373-1 [Anon26]
+
+% Status   : Unsatisfiable
+% Rating   : left to TPTP
+% Syntax   : left to TPTP
+% SPC      : left to TPTP
+
+% Comments : KGC373 is Incompatible. Its two problems state that some use
+%            meets the two policies (KGC075) and that no use does (KGC076);
+%            here the first is Unsatisfiable and the second Satisfiable. A
+%            pair of policies is Incompatible when the first is Unsatisfiable,
+%            Compatible when the second is Unsatisfiable, and Unknown when
+%            both are Satisfiable; a Satisfiable problem also shows the
+%            statements consistent.
+%------------------------------------------------------------------------------
+include('Axioms/KGC000+0.ax').
+include('Axioms/KGC000+1.ax').
+
+fof(bg_dist_bcp47_de_en, axiom,
+    bcp_de != bcp_en).
+
+fof(w_kgc373, axiom,
+    bcp_de = bcp_en).
+%------------------------------------------------------------------------------

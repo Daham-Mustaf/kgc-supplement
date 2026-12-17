@@ -1,0 +1,14 @@
+{
+  "problems": 2004,
+  "random": 2000,
+  "fixed": 4,
+  "seed": 20261030,
+  "vampire_problems": 2004,
+  "skipped_no_structure": 402,
+  "from_definitions": {
+    "Compatible": 396,
+    "Incompatible": 798,
+    "Unknown": 810
+  },
+  "disagreements": 0
+}

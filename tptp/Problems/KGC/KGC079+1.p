@@ -1,0 +1,40 @@
+%------------------------------------------------------------------------------
+% File     : KGC079+1 : placeholder, for TPTP use only
+% Domain   : Semantic Web (ODRL policies), proposed
+% Problem  : Distribute in German only against distribute in any language except French: some use meets both
+% Version  : Especial.
+% English  : As KGC374, without the registry rule. This problem states that
+%            some use meets the two policies. It is also a check of KGC379: A
+%            licence for a single-language edition allows exactly one of
+%            German and French. The licensee publishes in German. There it
+%            states that some use meets the two policies.
+
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment
+%            of ODRL.
+% Source   : [Anon26]
+% Names    : KGC375-1 [Anon26]
+%          : KGC379-1 [Anon26]
+
+% Status   : Satisfiable
+% Rating   : left to TPTP
+% Syntax   : left to TPTP
+% SPC      : left to TPTP
+
+% Comments : This problem is 2 checks whose formulas and include lines are the
+%            same after renaming the case. KGC375 is Unknown. Its two problems
+%            state that some use meets the two policies (KGC079) and that no
+%            use does (KGC080); here the first is Satisfiable and the second
+%            Satisfiable. KGC379 is Unknown. Its two problems state that some
+%            use meets the two policies (KGC079) and that no use does
+%            (KGC080); here the first is Satisfiable and the second
+%            Satisfiable. A pair of policies is Incompatible when the first is
+%            Unsatisfiable, Compatible when the second is Unsatisfiable, and
+%            Unknown when both are Satisfiable; a Satisfiable problem also
+%            shows the statements consistent.
+%------------------------------------------------------------------------------
+include('Axioms/KGC000+0.ax').
+include('Axioms/KGC000+1.ax').
+
+fof(w_kgc375, axiom,
+    bcp_de != bcp_fr).
+%------------------------------------------------------------------------------

@@ -1,0 +1,27 @@
+kgc:KGC315-observed a vrep:Refutation ;
+    vrep:producedBy "Vampire" ;
+    vrep:proofArtefact <proofs/KGC315-2.tstp> ;
+    vrep:attributedStatement [
+        vrep:premiseSource vrep:fromResource ;
+        vrep:formulaName "res_dpv_delivery_of_goods_below_dpv_requested_service_provision" ;
+        rdfs:label "res_dpv_delivery_of_goods_below_dpv_requested_service_provision"@en ] ;
+    vrep:attributedStatement [
+        vrep:premiseSource vrep:fromResource ;
+        vrep:formulaName "res_dpv_requested_service_provision_below_dpv_service_provision" ;
+        rdfs:label "res_dpv_requested_service_provision_below_dpv_service_provision"@en ] ;
+    vrep:attributedStatement [
+        vrep:premiseSource vrep:fromResource ;
+        vrep:formulaName "res_dpv_service_management_below_dpv_purpose" ;
+        rdfs:label "res_dpv_service_management_below_dpv_purpose"@en ] ;
+    vrep:attributedStatement [
+        vrep:premiseSource vrep:fromResource ;
+        vrep:formulaName "res_dpv_service_provision_below_dpv_service_management" ;
+        rdfs:label "res_dpv_service_provision_below_dpv_service_management"@en ] ;
+    vrep:attributedStatement [
+        vrep:premiseSource vrep:fromConstraints ;
+        vrep:formulaName "w_kgc315" ;
+        rdfs:label "w_kgc315"@en ] ;
+    vrep:attributedStatement [
+        vrep:premiseSource vrep:fromOrderAxiom ;
+        vrep:formulaName "ax_leq_transitive" ;
+        rdfs:label "ax_leq_transitive"@en ] .

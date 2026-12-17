@@ -1,0 +1,28 @@
+%--------------------------------------------------------------------------
+% File     : KGC301-1.p
+% Domain   : ODRL Policy / Knowledge-Grounded Fragment
+% Problem  : purpose, isA dpv:NCP against eq dpv:SR (witness condition asserted)
+% Version  : 1.0
+% English  : A German library permits use for non-commercial purposes or any narrower purpose. A French library's policy commits to use for scientific research only.
+%
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment of ODRL.
+% Source   : Anonymous artefact
+% Authors  : Anonymous
+% Names    : KGC301-1.p
+%
+% Status   : Satisfiable
+% SPC      : FOF_SAT_EPR_SEQ
+%
+% Comments : Query 1 of 2.  Verdict is derived from both queries.
+%--------------------------------------------------------------------------
+include('axioms/KGE000-0.ax').
+include('axioms/DPV-dpv-purposes.ax').
+
+% --- constants, groundings and resource hooks ----------------------------
+% The vocabulary is silent on the two concepts.  Nothing is asserted here:
+% asserting a negative would be the closed-world reading this paper rejects.
+
+% --- witness condition asserted ------------------------------------------
+fof(w_kgc301, axiom,
+    kge_leq(dpv_scientific_research, dpv_non_commercial_purpose)).
+%--------------------------------------------------------------------------

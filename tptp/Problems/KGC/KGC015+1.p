@@ -1,0 +1,33 @@
+%------------------------------------------------------------------------------
+% File     : KGC015+1 : placeholder, for TPTP use only
+% Domain   : Semantic Web (ODRL policies), proposed
+% Problem  : Use for scientific research only against use for marketing only: some use meets both
+% Version  : Especial.
+% English  : A city's traffic data platform permits use for scientific
+%            research only. A company commits to use for marketing. This
+%            problem states that some use meets the two policies.
+
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment
+%            of ODRL.
+% Source   : [Anon26]
+% Names    : KGC313-1 [Anon26]
+
+% Status   : Satisfiable
+% Rating   : left to TPTP
+% Syntax   : left to TPTP
+% SPC      : left to TPTP
+
+% Comments : KGC313 is Unknown. Its two problems state that some use meets the
+%            two policies (KGC015) and that no use does (KGC016); here the
+%            first is Satisfiable and the second Satisfiable. A pair of
+%            policies is Incompatible when the first is Unsatisfiable,
+%            Compatible when the second is Unsatisfiable, and Unknown when
+%            both are Satisfiable; a Satisfiable problem also shows the
+%            statements consistent.
+%------------------------------------------------------------------------------
+include('Axioms/KGC000+0.ax').
+include('Axioms/KGC000+3.ax').
+
+fof(w_kgc313, axiom,
+    dpv_scientific_research = dpv_marketing).
+%------------------------------------------------------------------------------

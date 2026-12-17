@@ -1,0 +1,39 @@
+%--------------------------------------------------------------------------
+% File     : KGC366-1.p
+% Domain   : ODRL Policy / Knowledge-Grounded Fragment
+% Problem  : measures, isAnyOf {Encryption, AccessControl} against eq EncryptionAtRest, declared distinct (witness condition asserted)
+% Version  : 1.0
+% English  : A controller requires at least one of encryption and access control. A processor's policy commits to encryption at rest as the only measure.
+%
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment of ODRL.
+% Source   : Anonymous artefact
+% Authors  : Anonymous
+% Names    : KGC366-1.p
+%
+% Status   : Unsatisfiable
+% SPC      : FOF_UNS_EPR_SEQ
+%
+% Comments : Query 1 of 2.  Verdict is derived from both queries.
+%--------------------------------------------------------------------------
+include('axioms/KGE000-0.ax').
+include('axioms/DPV-tom.ax').
+include('axioms/DPV-tom-declared.ax').
+
+% --- constants, groundings and resource hooks ----------------------------
+% Declarations: https://w3id.org/odrl-kb/dpv-tom/declared, over every pair of the
+% witness's candidates it states (3).
+
+fof(bg_dist_tm_encryption_tm_access_control_method, axiom,
+    tm_encryption != tm_access_control_method).
+
+fof(bg_dist_tm_encryption_tm_encryption_at_rest, axiom,
+    tm_encryption != tm_encryption_at_rest).
+
+fof(bg_dist_tm_access_control_method_tm_encryption_at_rest, axiom,
+    tm_access_control_method != tm_encryption_at_rest).
+
+% --- witness condition asserted ------------------------------------------
+fof(w_kgc366, axiom,
+    ( tm_encryption = tm_encryption_at_rest
+| tm_access_control_method = tm_encryption_at_rest )).
+%--------------------------------------------------------------------------

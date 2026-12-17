@@ -1,0 +1,46 @@
+# Declarations for the DPV consent status resource: the two branches are
+# disjoint.
+#
+# Adopted on the strength of the module's own definitions, which are quoted
+# below as bind:warrant.  One branch is defined as the states of consent that
+# CAN be used as valid justifications for processing, the other as the states
+# that CANNOT.  Individual states say the same again: the withdrawn state is
+# defined as one that prevents consent from being further used as a valid
+# state.  Nothing can lie below both branches if those definitions hold.
+#
+# The module asserts no owl:disjointWith, anywhere.  So the disjointness is
+# stated three times in prose and carried nowhere in the file, and a consumer
+# reading the RDF alone cannot recover it.
+#
+# What follows is a decision, not a derivation.  These declarations follow
+# what the publisher wrote; the certificate still marks the premise
+# withdrawable, because what the definitions warrant they do not assert, and
+# a different reading can withdraw the statement and watch the verdict reopen
+# as Unknown.
+#
+# Source: https://w3id.org/dpv/2.3
+
+@prefix dpv:     <https://w3id.org/dpv#> .
+@prefix bind:    <https://w3id.org/odrl-kb/binding#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/odrl-kb/dpv-consent/definitional> a bind:Declarations ;
+    dcterms:title "The valid and invalid branches are disjoint"@en ;
+    bind:appliesTo <https://w3id.org/odrl-kb/dpv-consent> ;
+    bind:generatedBy bind:PairwiseDisjointness ;
+    bind:origin bind:proseDefinition ;
+    bind:pairCount 1 ;
+    bind:warrant [
+        bind:concept dpv:ConsentStatusValidForProcessing ;
+        skos:definition "States of consent that can be used as valid justifications for processing data"@en ] ,
+      [
+        bind:concept dpv:ConsentStatusInvalidForProcessing ;
+        skos:definition "States of consent that cannot be used as valid justifications for processing data"@en ] ,
+      [
+        bind:concept dpv:ConsentWithdrawn ;
+        skos:definition "The state where the consent is withdrawn or revoked specifically by the data subject and which prevents it from being further used as a valid state"@en ] ;
+    rdfs:comment "The module defines one branch as the states that can justify processing and the other as the states that cannot, and asserts no disjointness between them."@en .
+
+dpv:ConsentStatusValidForProcessing bind:disjointFrom dpv:ConsentStatusInvalidForProcessing .

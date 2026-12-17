@@ -1,0 +1,36 @@
+%------------------------------------------------------------------------------
+% File     : KGC077+1 : placeholder, for TPTP use only
+% Domain   : Semantic Web (ODRL policies), proposed
+% Problem  : Distribute in German only against distribute in any language except French: some use meets both
+% Version  : Especial.
+% English  : A publisher distributes in German. A licensee's policy accepts
+%            any language except French. This problem states that some use
+%            meets the two policies.
+
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment
+%            of ODRL.
+% Source   : [Anon26]
+% Names    : KGC374-1 [Anon26]
+
+% Status   : Satisfiable
+% Rating   : left to TPTP
+% Syntax   : left to TPTP
+% SPC      : left to TPTP
+
+% Comments : KGC374 is Compatible. Its two problems state that some use meets
+%            the two policies (KGC077) and that no use does (KGC078); here the
+%            first is Satisfiable and the second Unsatisfiable. A pair of
+%            policies is Incompatible when the first is Unsatisfiable,
+%            Compatible when the second is Unsatisfiable, and Unknown when
+%            both are Satisfiable; a Satisfiable problem also shows the
+%            statements consistent.
+%------------------------------------------------------------------------------
+include('Axioms/KGC000+0.ax').
+include('Axioms/KGC000+1.ax').
+
+fof(bg_dist_bcp47_de_fr, axiom,
+    bcp_de != bcp_fr).
+
+fof(w_kgc374, axiom,
+    bcp_de != bcp_fr).
+%------------------------------------------------------------------------------

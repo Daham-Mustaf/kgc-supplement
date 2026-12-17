@@ -1,0 +1,34 @@
+%------------------------------------------------------------------------------
+% File     : KGC032+1 : placeholder, for TPTP use only
+% Domain   : Semantic Web (ODRL policies), proposed
+% Problem  : Use in PDF only against use in PDF/A-1a only: no use meets both
+% Version  : Especial.
+% English  : As KGC320, with the two formats declared distinct. This problem
+%            states that no use meets the two policies.
+
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment
+%            of ODRL.
+% Source   : [Anon26]
+% Names    : KGC321-2 [Anon26]
+
+% Status   : Satisfiable
+% Rating   : left to TPTP
+% Syntax   : left to TPTP
+% SPC      : left to TPTP
+
+% Comments : KGC321 is Incompatible. Its two problems state that some use
+%            meets the two policies (KGC031) and that no use does (KGC032);
+%            here the first is Unsatisfiable and the second Satisfiable. A
+%            pair of policies is Incompatible when the first is Unsatisfiable,
+%            Compatible when the second is Unsatisfiable, and Unknown when
+%            both are Satisfiable; a Satisfiable problem also shows the
+%            statements consistent.
+%------------------------------------------------------------------------------
+include('Axioms/KGC000+0.ax').
+
+fof(bg_dist_ft_pdf_distinct_ft_pdfa1a, axiom,
+    ft_pdf != ft_pdfa1a).
+
+fof(w_kgc321, axiom,
+    ~ ( ft_pdf = ft_pdfa1a )).
+%------------------------------------------------------------------------------

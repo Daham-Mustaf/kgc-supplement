@@ -1,0 +1,17 @@
+# Declarations for the measures resource: empty.
+#
+# This set states nothing; only the resource's statements apply.  Neither
+# module asserts disjointness or distinctness between measures.  Two
+# constraints naming different measures are therefore satisfiable together
+# unless a declaration separates them, and the certificate for such a verdict
+# names the declaration.
+#
+# Source: https://w3id.org/dpv/2.3
+
+@prefix bind:    <https://w3id.org/odrl-kb/binding#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://w3id.org/odrl-kb/dpv-tom/empty> a bind:Declarations ;
+    dcterms:title "No declared distinctness or disjointness"@en ;
+    bind:appliesTo <https://w3id.org/odrl-kb/dpv-tom> ;
+    bind:pairCount 0 .

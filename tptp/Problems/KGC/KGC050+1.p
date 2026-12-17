@@ -1,0 +1,33 @@
+%------------------------------------------------------------------------------
+% File     : KGC050+1 : placeholder, for TPTP use only
+% Domain   : Semantic Web (ODRL policies), proposed
+% Problem  : Use only while the consent on record may justify processing against use only under given consent: no use meets both
+% Version  : Especial.
+% English  : A controller permits use while the consent on record may justify
+%            processing; a processor commits to processing only under given
+%            consent. This problem states that no use meets the two policies.
+
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment
+%            of ODRL.
+% Source   : [Anon26]
+% Names    : KGC340-2 [Anon26]
+
+% Status   : Unsatisfiable
+% Rating   : left to TPTP
+% Syntax   : left to TPTP
+% SPC      : left to TPTP
+
+% Comments : KGC340 is Compatible. Its two problems state that some use meets
+%            the two policies (KGC049) and that no use does (KGC050); here the
+%            first is Satisfiable and the second Unsatisfiable. A pair of
+%            policies is Incompatible when the first is Unsatisfiable,
+%            Compatible when the second is Unsatisfiable, and Unknown when
+%            both are Satisfiable; a Satisfiable problem also shows the
+%            statements consistent.
+%------------------------------------------------------------------------------
+include('Axioms/KGC000+0.ax').
+include('Axioms/KGC000+2.ax').
+
+fof(w_kgc340, axiom,
+    ~ ( kge_leq(dpv_consent_given, dpv_consent_status_valid_for_processing) )).
+%------------------------------------------------------------------------------

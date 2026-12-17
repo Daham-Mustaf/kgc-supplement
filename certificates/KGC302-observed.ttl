@@ -1,0 +1,11 @@
+kgc:KGC302-observed a vrep:Refutation ;
+    vrep:producedBy "Vampire" ;
+    vrep:proofArtefact <proofs/KGC302-2.tstp> ;
+    vrep:attributedStatement [
+        vrep:premiseSource vrep:fromResource ;
+        vrep:formulaName "gn_france_leq_europe" ;
+        rdfs:label "gn_france_leq_europe"@en ] ;
+    vrep:attributedStatement [
+        vrep:premiseSource vrep:fromConstraints ;
+        vrep:formulaName "w_kgc302" ;
+        rdfs:label "w_kgc302"@en ] .

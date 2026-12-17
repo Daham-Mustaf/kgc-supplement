@@ -1,0 +1,42 @@
+%-------------------------------------------------------------------------
+% File     : BCP47001-0.ax
+% Domain   : ODRL policy, knowledge-grounded constraints
+% Axioms   : Distinctness rule for BCP 47 primary subtags
+% Version  : 2.1
+% English  : The rule that distinct primary language
+%            subtag records, neither deprecated and with no
+%            Preferred-Value link between them, name distinct
+%            languages.
+%
+%            The registry does not assert this.  It publishes
+%            identity, through Preferred-Value, and an order,
+%            through Macrolanguage, and no distinctness at all.
+%            The scope condition is not decoration: 'iw' is
+%            deprecated with Preferred-Value 'he', both described
+%            Hebrew, so unrestricted distinctness over registry
+%            subtags is false.  The generator checks every member
+%            against the snapshot and aborts if the condition
+%            fails.
+%
+%            Distinctness, not disjointness.  Distinctness denies
+%            that two concepts are the same element; disjointness
+%            denies that anything lies below both, which needs an
+%            order this sort does not have.
+%
+%            The rule is stated here and instantiated by the
+%            problems: a query carries the inequation between
+%            every two of its candidates the rule covers, named
+%            bg_dist_bcp47_<a>_<b>.  Withdrawing the declarations
+%            reopens any definite verdict resting on them,
+%            Compatible as well as Incompatible.
+%
+% Source   : https://www.rfc-editor.org/rfc/rfc5646#section-3.1.5
+% Slice    : File-Date 2026-08-08
+%-------------------------------------------------------------------------
+%
+% Languages: 15
+% Pairs    : 105
+%
+% bcp_bg, bcp_cs, bcp_da, bcp_de, bcp_el, bcp_en
+% bcp_es, bcp_fi, bcp_fr, bcp_hu, bcp_it, bcp_nl
+% bcp_pl, bcp_pt, bcp_sv

@@ -1,0 +1,29 @@
+%--------------------------------------------------------------------------
+% File     : KGC317-1.p
+% Domain   : ODRL Policy / Knowledge-Grounded Fragment
+% Problem  : purpose, isNoneOf {dpv:Marketing} against eq dpv:Marketing (witness condition asserted)
+% Version  : 1.0
+% English  : A city's traffic data platform permits use for any purpose other than marketing. A company commits to use for marketing.
+%
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment of ODRL.
+% Source   : Anonymous artefact
+% Authors  : Anonymous
+% Names    : KGC317-1.p
+%
+% Status   : Unsatisfiable
+% SPC      : FOF_UNS_EPR_SEQ
+%
+% Comments : Query 1 of 2.  Verdict is derived from both queries.
+%--------------------------------------------------------------------------
+include('axioms/KGE000-0.ax').
+include('axioms/DPV-dpv-purposes.ax').
+
+% --- constants, groundings and resource hooks ----------------------------
+% Declarations: empty, and it stays empty.  The incompatibility here
+% is between the two constraints, not between a constraint and something a
+% party declared.
+
+% --- witness condition asserted ------------------------------------------
+fof(w_kgc317, axiom,
+    ~ ( $true )).
+%--------------------------------------------------------------------------

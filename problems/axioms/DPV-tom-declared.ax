@@ -1,0 +1,33 @@
+% Declarations: pairwise distinctness of the measures.
+%
+% No two of the names below denote one measure.  The modules
+% define each measure separately and do not state this in RDF,
+% so a verdict resting on an instance of it is withdrawable by
+% abandoning the declarations.
+%
+% Distinctness, not disjointness: a measure may lie below another
+% and still be a different measure, and a use employing two of
+% them is not claiming they are one.  Disjointness over a pair
+% with a common child would contradict the resource.
+%
+% The declarations are stated here and instantiated by the problems.  A
+% problem naming two of the measures below carries the inequation
+% between them as a bg_dist_ statement, so that a refutation cites
+% the instance it used rather than one of 2701.
+%
+% Measures: 74
+% Pairs   : 2701
+%
+% tm_access_control_method, tm_activity_monitoring, tm_anonymisation, tm_asymmetric_cryptography, tm_asymmetric_encryption, tm_authentication_a_b_c
+% tm_authentication_p_a_b_c, tm_authentication_protocols, tm_authorisation_protocols, tm_biometric_authentication, tm_cryptographic_authentication, tm_cryptographic_key_management
+% tm_cryptographic_methods, tm_data_backup_protocols, tm_data_redaction, tm_data_sanitisation_technique, tm_deidentification, tm_deterministic_pseudonymisation
+% tm_differential_privacy, tm_digital_rights_management, tm_digital_signatures, tm_distributed_system_security, tm_document_randomised_pseudonymisation, tm_document_security
+% tm_encryption, tm_encryption_at_rest, tm_encryption_in_transfer, tm_encryption_in_use, tm_end_to_end_encryption, tm_fail_safe_protocols
+% tm_file_system_security, tm_fully_randomised_pseudonymisation, tm_hardware_security_protocols, tm_hash_functions, tm_hash_message_authentication_code, tm_homomorphic_encryption
+% tm_information_flow_control, tm_intrusion_detection_system, tm_legal_measure, tm_message_authentication_codes, tm_mobile_platform_security, tm_monotonic_counter_pseudonymisation
+% tm_multi_factor_authentication, tm_network_proxy_routing, tm_network_security_protocols, tm_operating_system_security, tm_organisational_measure, tm_password_authentication
+% tm_penetration_testing_methods, tm_physical_measure, tm_post_quantum_cryptography, tm_privacy_preserving_protocol, tm_private_information_retrieval, tm_pseudonymisation
+% tm_quantum_cryptography, tm_r_n_g_pseudonymisation, tm_secret_sharing_schemes, tm_secure_multi_party_computation, tm_security_method, tm_single_sign_on
+% tm_symmetric_cryptography, tm_symmetric_encryption, tm_technical_measure, tm_technical_organisational_measure, tm_trusted_computing, tm_trusted_execution_environment
+% tm_usage_control, tm_use_synthetic_data, tm_virtualisation_security, tm_vulnerability_testing_methods, tm_web_browser_security, tm_web_security_protocols
+% tm_wireless_security_protocols, tm_zero_knowledge_authentication

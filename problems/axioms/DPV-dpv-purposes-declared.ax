@@ -1,0 +1,34 @@
+% Declarations: pairwise distinctness of the purposes.
+%
+% DPV publishes nothing that separates these purposes.  It defines
+% each as a purpose in its own right, and a verdict resting on an
+% instance of the declarations is withdrawable by abandoning them.
+%
+% Distinctness, not disjointness: one purpose may lie below another
+% and still be a different purpose.  Disjointness over a pair with a
+% common child would contradict the resource, and this module
+% publishes concepts below two parents.
+%
+% The rule is stated here and instantiated by the problems.  A
+% problem naming two of the purposes below carries the inequation
+% between them as a bg_dist_ statement.
+%
+% Purposes: 122
+% Pairs   : 7381
+%
+% AcademicResearch, AccountManagement, Advertising, AgeVerification, CombatClimateChange, CommercialPurpose, CommercialResearch, CommunicationForCustomerCare
+% CommunicationManagement, CounterMoneyLaundering, Counterterrorism, CustomerCare, CustomerClaimsManagement, CustomerManagement, CustomerOrderManagement, CustomerRelationshipManagement
+% CustomerSolvencyMonitoring, DataAltruism, DeliveryOfGoods, DirectMarketing, DisputeManagement, EnforceAccessControl, EnforceSecurity, EstablishContractualAgreement
+% FraudPreventionAndDetection, FulfilmentOfContractualObligation, FulfilmentOfObligation, HumanResourceManagement, IdentityAuthentication, IdentityVerification, ImproveExistingProductsAndServices, ImproveHealthcare
+% ImproveInternalCRMProcesses, ImprovePublicServices, ImproveTransportMobility, IncreaseServiceRobustness, InternalResourceOptimisation, LegalCompliance, MaintainFraudDatabase, Marketing
+% MemberPartnerManagement, MisusePreventionAndDetection, NonCommercialPurpose, NonCommercialResearch, OptimisationForConsumer, OptimisationForController, OptimiseUserInterface, OrganisationComplianceManagement
+% OrganisationGovernance, OrganisationRiskManagement, PaymentManagement, Personalisation, PersonalisedAdvertising, PersonalisedBenefits, PersonnelBehaviourMonitoring, PersonnelHiring
+% PersonnelManagement, PersonnelMonitoring, PersonnelOffboarding, PersonnelOnboarding, PersonnelPayment, PersonnelPerformanceEvaluation, PersonnelPerformanceManagement, PersonnelPerformanceMonitoring
+% PersonnelPerformancePrediction, PersonnelPromotionManagement, PersonnelTerminationManagement, PersonnelWorkloadManagement, PoliticalCampaign, ProtectionOfIPR, ProtectionOfNationalSecurity, ProtectionOfPublicSecurity
+% ProvideEventRecommendations, ProvideOfficialStatistics, ProvidePersonalisedRecommendations, ProvideProductRecommendations, PublicBenefit, PublicPolicyMaking, PublicRelations, Purpose
+% RecordManagement, RecruitmentAdvertising, RecruitmentApplicantBackgroundCheck, RecruitmentApplicantCriminalBackgroundCheck, RecruitmentApplicantInformationAuthentication, RecruitmentApplicantSelection, RecruitmentApplicationAnalysis, RecruitmentApplicationManagement
+% RecruitmentApplicationScreening, RecruitmentInterviewAnalysis, RecruitmentInterviewAssessment, RecruitmentInterviewManagement, RecruitmentInterviewScheduling, RecruitmentManagement, RecruitmentTargetedAdvertising, RepairImpairments
+% RequestedServiceProvision, ResearchAndDevelopment, RightsFulfilment, ScientificResearch, SearchFunctionalities, SellDataToThirdParties, SellInsightsFromData, SellProducts
+% SellProductsToDataSubject, ServiceAccessDetermination, ServiceManagement, ServiceMonitoring, ServiceOptimisation, ServicePersonalisation, ServiceProvision, ServiceRegistration
+% ServiceUsageAnalytics, SocialMediaMarketing, TargetedAdvertising, TechnicalServiceProvision, UserInterfacePersonalisation, VendorManagement, VendorPayment, VendorRecordsManagement
+% VendorSelectionAssessment, Verification

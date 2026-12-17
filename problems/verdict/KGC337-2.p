@@ -1,0 +1,32 @@
+%--------------------------------------------------------------------------
+% File     : KGC337-2.p
+% Domain   : ODRL Policy / Knowledge-Grounded Fragment
+% Problem  : spatial, isAllOf {loc:DE, loc:FR} against eq loc:DE, ISO rule (witness condition negated)
+% Version  : 1.0
+% English  : A library lends its digitised manuscripts to a Franco-German research programme and requires use at partner sites in both Germany and France. A researcher's policy commits to use in Germany only. The ISO 3166 rule makes the two countries different places.
+%
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment of ODRL.
+% Source   : Anonymous artefact
+% Authors  : Anonymous
+% Names    : KGC337-2.p
+%
+% Status   : Satisfiable
+% SPC      : FOF_SAT_EPR_SEQ
+%
+% Comments : Query 2 of 2.  Verdict is derived from both queries.
+%--------------------------------------------------------------------------
+include('axioms/KGE000-0.ax').
+include('axioms/LOC-dpvloc-geo.ax').
+include('axioms/LOC-dpvloc-iso.ax').
+
+% --- constants, groundings and resource hooks ----------------------------
+% Declarations: https://w3id.org/odrl-kb/dpv-loc/iso, over every pair of the
+% witness's candidates it states (1).
+
+fof(bg_dist_loc_de_loc_fr, axiom,
+    loc_de != loc_fr).
+
+% --- witness condition negated -------------------------------------------
+fof(w_kgc337, axiom,
+    ~ ( loc_fr = loc_de )).
+%--------------------------------------------------------------------------

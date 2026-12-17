@@ -1,0 +1,78 @@
+%--------------------------------------------------------------------------
+% File     : KGE000-0.ax
+% Domain   : ODRL Policy / Knowledge-Grounded Fragment
+% Axioms   : Framework axioms: the order
+% Version  : 2.0
+% English  : The order is a partial order.  A profile declares how it is to be read, as subsumption at tax or as parthood at mer, but the axioms do not depend on that reading, so one file serves every sort and every profile.
+%           : Quantified content of a query: these three axioms and the disjointness statements of the declarations.  Resource statements, distinctness statements and witness conjuncts are ground.  All quantifiers are universal and the signature is function-free.
+%
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment of ODRL.
+% Source   : Anonymous artefact
+% Authors  : Anonymous
+% Names    : KGE000-0.ax
+%
+% Status   : Satisfiable
+% SPC      : FOF_SAT_RFN
+%
+% Comments : Included by every query file.  Includes nothing itself.
+%           : Formula names carry provenance: res_ for resource statements,
+%           : bg_ for declared statements, w_ for witness conjuncts,
+%           : and ax_ for the axioms here.  A prover reports its premises by
+%           : name, so the prefix is what a checker reads.  Only bg_ premises
+%           : can be withdrawn.
+%           : 3 axioms: 3 order axioms (reflexive, antisymmetric, transitive); no disjointness predicate, no operator denotations, no concept guard.
+%--------------------------------------------------------------------------
+
+% ==========================================================================
+% The order.  Read as subsumption at tax and as parthood at mer, according
+% to the sort the profile declares; the axioms are the same either way.
+%
+% Quantified content of a query: these three axioms, and the disjointness
+% statements of the declarations, which deny a common lower bound and
+% are therefore universal as well.  Resource statements, distinctness
+% statements and witness conjuncts are ground.  All quantifiers are
+% universal and there are no function symbols, which is what places the
+% queries in the Bernays-Schoenfinkel class.
+% ==========================================================================
+
+fof(ax_leq_reflexive, axiom,
+    ![X]: kge_leq(X, X)).
+
+fof(ax_leq_antisymmetric, axiom,
+    ![X, Y]:
+      ((kge_leq(X, Y) & kge_leq(Y, X)) => X = Y)).
+
+fof(ax_leq_transitive, axiom,
+    ![X, Y, Z]:
+      ((kge_leq(X, Y) & kge_leq(Y, Z)) => kge_leq(X, Z))).
+
+% ==========================================================================
+% Not here, and deliberately.
+%
+% Disjointness has no predicate.  A disjointness statement is written where
+% it is declared, as the denial of a common lower bound:
+%
+%     fof(bg_disj_a_b, axiom, ~ ? [X] : (kge_leq(X, a) & kge_leq(X, b))).
+%
+% Symmetry, the forcing of distinctness, and the impossibility of a concept
+% being disjoint from itself all follow from that shape.  A predicate with
+% those three as axioms would stipulate what the semantics derives.
+%
+% Operator denotations have no axioms.  They are computed over the concepts
+% the grounding names and emitted as ground formulae inside each query.
+% Axiomatising them is what encoded the wrong quantifier structure in the
+% previous version of this benchmark.
+%
+% There is no concept-membership predicate.  A witness condition is built
+% from the named concepts, so nothing can range outside them.
+%
+% Equality is the provers' builtin.  A refutation therefore uses equality
+% reasoning: closing the language pair needs symmetry of = over the
+% distinctness statement, and Vampire's proof of it cites a demodulation
+% step.  Demodulation is not propositionally valid over the atoms, so a
+% checker for these refutations must admit ground instances of the equality
+% axioms among its legitimate premises, or the encoding must replace =
+% by an explicit predicate carrying them.  The choice is open and it
+% reaches into the paper: the certificate proposition currently says no
+% theory reasoning is needed.
+% ==========================================================================

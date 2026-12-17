@@ -1,0 +1,35 @@
+%------------------------------------------------------------------------------
+% File     : KGC107+1 : placeholder, for TPTP use only
+% Domain   : Semantic Web (ODRL policies), proposed
+% Problem  : Use for public benefit or non-commercial research, or any narrower purpose against use for commercial research only: no use meets both
+% Version  : Especial.
+% English  : A city's traffic data platform permits use for public benefit or
+%            non-commercial research, or any narrower purpose. A company
+%            commits to use for commercial research. This problem states that
+%            no use meets the two policies.
+
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment
+%            of ODRL.
+% Source   : [Anon26]
+% Names    : KGC399-2 [Anon26]
+
+% Status   : Satisfiable
+% Rating   : left to TPTP
+% Syntax   : left to TPTP
+% SPC      : left to TPTP
+
+% Comments : KGC399 is Unknown. Its two problems state that some use meets the
+%            two policies (KGC106) and that no use does (KGC107); here the
+%            first is Satisfiable and the second Satisfiable. A pair of
+%            policies is Incompatible when the first is Unsatisfiable,
+%            Compatible when the second is Unsatisfiable, and Unknown when
+%            both are Satisfiable; a Satisfiable problem also shows the
+%            statements consistent.
+%------------------------------------------------------------------------------
+include('Axioms/KGC000+0.ax').
+include('Axioms/KGC000+3.ax').
+
+fof(w_kgc399, axiom,
+    ~ ( ( kge_leq(dpv_commercial_research, dpv_public_benefit)
+| kge_leq(dpv_commercial_research, dpv_non_commercial_research) ) )).
+%------------------------------------------------------------------------------

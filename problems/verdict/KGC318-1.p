@@ -1,0 +1,32 @@
+%--------------------------------------------------------------------------
+% File     : KGC318-1.p
+% Domain   : ODRL Policy / Knowledge-Grounded Fragment
+% Problem  : purpose, neq dpv:Marketing against eq dpv:ScientificResearch, declared distinct (witness condition asserted)
+% Version  : 1.0
+% English  : A city's traffic data platform permits use for any purpose other than marketing. A university commits to use for scientific research. Scientific research is declared distinct from marketing.
+%
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment of ODRL.
+% Source   : Anonymous artefact
+% Authors  : Anonymous
+% Names    : KGC318-1.p
+%
+% Status   : Satisfiable
+% SPC      : FOF_SAT_EPR_SEQ
+%
+% Comments : Query 1 of 2.  Verdict is derived from both queries.
+%--------------------------------------------------------------------------
+include('axioms/KGE000-0.ax').
+include('axioms/DPV-dpv-purposes.ax').
+include('axioms/DPV-dpv-purposes-declared.ax').
+
+% --- constants, groundings and resource hooks ----------------------------
+% Declarations: https://w3id.org/odrl-kb/dpv-purposes/declared, over every pair of the
+% witness's candidates it states (1).
+
+fof(bg_dist_dpv_marketing_dpv_scientific_research, axiom,
+    dpv_marketing != dpv_scientific_research).
+
+% --- witness condition asserted ------------------------------------------
+fof(w_kgc318, axiom,
+    dpv_scientific_research != dpv_marketing).
+%--------------------------------------------------------------------------

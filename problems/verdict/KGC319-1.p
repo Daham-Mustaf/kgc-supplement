@@ -1,0 +1,28 @@
+%--------------------------------------------------------------------------
+% File     : KGC319-1.p
+% Domain   : ODRL Policy / Knowledge-Grounded Fragment
+% Problem  : purpose, xone(isA CommercialPurpose, isA NonCommercialPurpose) against eq NonCommercialResearch (witness condition asserted)
+% Version  : 1.0
+% English  : A city's traffic data platform prices its data in two tiers, commercial and non-commercial, and each use must fall under exactly one tier. A university research group commits to use for non-commercial research.
+%
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment of ODRL.
+% Source   : Anonymous artefact
+% Authors  : Anonymous
+% Names    : KGC319-1.p
+%
+% Status   : Satisfiable
+% SPC      : FOF_SAT_EPR_SEQ
+%
+% Comments : Query 1 of 2.  Verdict is derived from both queries.
+%--------------------------------------------------------------------------
+include('axioms/KGE000-0.ax').
+include('axioms/DPV-dpv-purposes.ax').
+
+% --- constants, groundings and resource hooks ----------------------------
+
+
+% --- witness condition asserted ------------------------------------------
+fof(w_kgc319, axiom,
+    ( ( kge_leq(dpv_non_commercial_research, dpv_commercial_purpose) & ~ ( kge_leq(dpv_non_commercial_research, dpv_non_commercial_purpose) ) )
+| ( kge_leq(dpv_non_commercial_research, dpv_non_commercial_purpose) & ~ ( kge_leq(dpv_non_commercial_research, dpv_commercial_purpose) ) ) )).
+%--------------------------------------------------------------------------

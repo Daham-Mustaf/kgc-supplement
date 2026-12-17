@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.DS_Store
+*.egg-info/
+.pytest_cache/
+__pycache__/
+cert-report.json
+cleanup.sh
+_cheklean/.lake/
+lean-semantics/.lake/
+lean-semantics/.lake/

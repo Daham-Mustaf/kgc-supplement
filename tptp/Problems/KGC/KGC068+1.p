@@ -1,0 +1,35 @@
+%------------------------------------------------------------------------------
+% File     : KGC068+1 : placeholder, for TPTP use only
+% Domain   : Semantic Web (ODRL policies), proposed
+% Problem  : Use with both encryption and access control in place against use with encryption as the only measure: no use meets both
+% Version  : Especial.
+% English  : As KGC363, with encryption and access control declared distinct.
+%            This problem states that no use meets the two policies.
+
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment
+%            of ODRL.
+% Source   : [Anon26]
+% Names    : KGC364-2 [Anon26]
+
+% Status   : Satisfiable
+% Rating   : left to TPTP
+% Syntax   : left to TPTP
+% SPC      : left to TPTP
+
+% Comments : KGC364 is Incompatible. Its two problems state that some use
+%            meets the two policies (KGC067) and that no use does (KGC068);
+%            here the first is Unsatisfiable and the second Satisfiable. A
+%            pair of policies is Incompatible when the first is Unsatisfiable,
+%            Compatible when the second is Unsatisfiable, and Unknown when
+%            both are Satisfiable; a Satisfiable problem also shows the
+%            statements consistent.
+%------------------------------------------------------------------------------
+include('Axioms/KGC000+0.ax').
+include('Axioms/KGC000+4.ax').
+
+fof(bg_dist_tm_encryption_tm_access_control_method, axiom,
+    tm_encryption != tm_access_control_method).
+
+fof(w_kgc364, axiom,
+    ~ ( tm_access_control_method = tm_encryption )).
+%------------------------------------------------------------------------------

@@ -1,0 +1,29 @@
+%--------------------------------------------------------------------------
+% File     : KGC322-1.p
+% Domain   : ODRL Policy / Knowledge-Grounded Fragment
+% Problem  : fileFormat, isAnyOf {ft:PDF, ft:PDFA1A} against eq ft:PDFA1A (witness condition asserted)
+% Version  : 1.0
+% English  : A German library permits use in at least one of PDF and PDF/A-1a. A French library's policy commits to use in PDF/A-1a only.
+%
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment of ODRL.
+% Source   : Anonymous artefact
+% Authors  : Anonymous
+% Names    : KGC322-1.p
+%
+% Status   : Satisfiable
+% SPC      : FOF_SAT_EPR_SEQ
+%
+% Comments : Query 1 of 2.  Verdict is derived from both queries.
+%--------------------------------------------------------------------------
+include('axioms/KGE000-0.ax').
+include('axioms/EUFT-filetype.ax').
+
+% --- constants, groundings and resource hooks ----------------------------
+% Resource: no order statements.
+% Declarations: empty.  Neither is needed: the verdict follows from
+% reflexivity of equality.
+
+% --- witness condition asserted ------------------------------------------
+fof(w_kgc322, axiom,
+    $true).
+%--------------------------------------------------------------------------

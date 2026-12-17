@@ -1,0 +1,27 @@
+%--------------------------------------------------------------------------
+% File     : KGC302-2.p
+% Domain   : ODRL Policy / Knowledge-Grounded Fragment
+% Problem  : spatial, isPartOf gn:Europe against eq gn:France (witness condition negated)
+% Version  : 1.0
+% English  : A German library permits use within Europe. A French library's policy commits to use in France only.
+%
+% Refs     : Anonymous. A Sorted Semantics for the Knowledge-Grounded Fragment of ODRL.
+% Source   : Anonymous artefact
+% Authors  : Anonymous
+% Names    : KGC302-2.p
+%
+% Status   : Unsatisfiable
+% SPC      : FOF_UNS_EPR_SEQ
+%
+% Comments : Query 2 of 2.  Verdict is derived from both queries.
+%--------------------------------------------------------------------------
+include('axioms/KGE000-0.ax').
+include('axioms/GN000-0.ax').
+
+% --- constants, groundings and resource hooks ----------------------------
+
+
+% --- witness condition negated -------------------------------------------
+fof(w_kgc302, axiom,
+    ~ ( kge_leq(gn_france, gn_europe) )).
+%--------------------------------------------------------------------------
